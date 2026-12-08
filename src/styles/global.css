@@ -1,0 +1,95 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
+
+:root {
+  color-scheme: light;
+  --bg: #f7f9fc;
+  --surface: #ffffff;
+  --surface-soft: #f1f5f9;
+  --border: #e2e8f0;
+  --primary: #0f4c81;
+  --primary-dark: #0b355a;
+  --primary-soft: #e8f1f9;
+  --pulse: #e53935;
+  --pulse-dark: #c62828;
+  --confirm: #159a70;
+  --amber: #d97706;
+  --text: #122033;
+  --muted: #64748b;
+  --radius: 14px;
+  --shadow: 0 8px 28px rgba(15, 38, 64, 0.07);
+  --font-display: 'Plus Jakarta Sans', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0b1220;
+  --surface: #111c2d;
+  --surface-soft: #18263a;
+  --border: #2b3a4f;
+  --primary: #75b8f0;
+  --primary-dark: #b8dcfa;
+  --primary-soft: #1c344d;
+  --pulse: #f16b68;
+  --pulse-dark: #ff8580;
+  --confirm: #45c99b;
+  --amber: #f4b65d;
+  --text: #e7eef8;
+  --muted: #a4b3c7;
+  --shadow: 0 8px 28px rgba(0, 0, 0, 0.22);
+}
+
+* { box-sizing: border-box; }
+html, body, #root { margin: 0; min-height: 100%; }
+body { background: var(--bg); color: var(--text); font-family: var(--font-body); line-height: 1.55; }
+h1,h2,h3,h4 { font-family: var(--font-display); margin: 0; color: var(--text); }
+p { margin: 0; color: var(--muted); }
+a { color: inherit; text-decoration: none; }
+button,input,select,textarea { font-family: inherit; }
+button { cursor: pointer; }
+input,select,textarea { width: 100%; background: var(--surface); border: 1px solid var(--border); color: var(--text); border-radius: 10px; padding: 12px 13px; font-size: .95rem; outline: none; }
+input:focus,select:focus,textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(15,76,129,.11); }
+:focus-visible { outline: 3px solid rgba(15,76,129,.25); outline-offset: 2px; }
+.container { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 17px; border-radius: 10px; border: 1px solid transparent; font-weight: 700; font-size: .92rem; transition: transform .15s ease, box-shadow .15s ease, background .15s ease; }
+.btn:hover { transform: translateY(-1px); }
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-pulse { background: var(--pulse); color: #fff; box-shadow: 0 8px 18px rgba(229,57,53,.18); }
+.btn-pulse:hover { background: var(--pulse-dark); }
+.btn-white { background: var(--surface); color: var(--primary-dark); border-color: var(--border); }
+.btn-outline { background: var(--surface); border-color: var(--border); color: var(--text); }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); }
+.form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+.form-group label { font-size: .85rem; color: var(--muted); font-weight: 600; }
+.error-text { color: var(--pulse); font-size: .82rem; }
+.page-section { padding: 52px 0; }
+.page-heading { font-size: 2rem; line-height: 1.2; margin-bottom: 7px; }
+.page-subtext { margin-bottom: 26px; }
+.grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(260px,1fr)); }
+.section-kicker { display: inline-block; color: var(--primary); font-size: .72rem; font-weight: 800; letter-spacing: .12em; margin-bottom: 8px; }
+.status-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.status-dot.live { background: var(--confirm); box-shadow: 0 0 0 4px rgba(21,154,112,.11); }
+.status-dot.offline { background: #94a3b8; }
+.badge { display: inline-flex; align-items: center; font-size: .74rem; padding: 4px 9px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); background: var(--surface); }
+.badge-urgent { border-color: #fecaca; color: #b91c1c; background: #fef2f2; }
+.badge-confirm { border-color: #bbf7d0; color: #15803d; background: #f0fdf4; }
+
+:root[data-theme='dark'] .auth-wrap { background: radial-gradient(circle at top, #172b40 0, var(--bg) 52%); }
+:root[data-theme='dark'] .auth-note { background: var(--surface-soft); color: var(--muted); }
+:root[data-theme='dark'] .entity-card-row, :root[data-theme='dark'] .availability { color: var(--muted); }
+:root[data-theme='dark'] .about-card, :root[data-theme='dark'] .home-resource-card { background: var(--surface); }
+:root[data-theme='dark'] .profile-action-icon.red, :root[data-theme='dark'] .quick-action-icon.red, :root[data-theme='dark'] .stat-icon.red { background: #3a2028; }
+:root[data-theme='dark'] .profile-action-icon.blue, :root[data-theme='dark'] .quick-action-icon.blue, :root[data-theme='dark'] .start-choice-icon.blue { background: #1c344d; }
+:root[data-theme='dark'] .profile-action-icon.violet, :root[data-theme='dark'] .quick-action-icon.violet { background: #30264b; }
+:root[data-theme='dark'] .profile-action-icon.orange, :root[data-theme='dark'] .quick-action-icon.orange, :root[data-theme='dark'] .stat-icon.orange, :root[data-theme='dark'] .stat-icon.amber { background: #3a3022; }
+:root[data-theme='dark'] .start-choice-icon.red { background: #3a2028; }
+@media (max-width: 700px) { .container { width: min(100% - 28px,1180px); } .page-section { padding: 38px 0; } .page-heading { font-size: 1.65rem; } }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; animation: none !important; } }
+
+/* Theme-aware defaults for shared interface elements. */
+:root[data-theme='dark'] body { color-scheme: dark; }
+:root[data-theme='dark'] .btn-white { background: var(--surface); color: var(--text); border-color: var(--border); }
+:root[data-theme='dark'] .badge { background: var(--surface-soft); color: var(--muted); }
+:root[data-theme='dark'] .badge-urgent { background: #3a2028; border-color: #71343b; color: #ffaaa7; }
+:root[data-theme='dark'] .badge-confirm { background: #14372f; border-color: #245b4c; color: #8de0bd; }
+:root[data-theme='dark'] input::placeholder, :root[data-theme='dark'] textarea::placeholder { color: #8798ad; }

@@ -1,0 +1,13 @@
+/* Start-choice page owned by the main LifeLink integration. */
+.start-choice-page{min-height:62vh}
+.start-choice-intro{max-width:700px;margin-bottom:28px}
+.start-choice-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.start-choice-card{border:1px solid var(--border);text-align:left;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease}
+.start-choice-card:hover{transform:translateY(-3px);box-shadow:0 15px 32px rgba(15,38,64,.1)}
+.start-choice-icon{width:52px;height:52px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;margin-bottom:18px}
+.start-choice-icon.blue{background:#e8f3fb;color:#0f4c81}
+.start-choice-icon.red{background:#fff0ef;color:#e53935}
+.start-choice-title{display:block;font-family:var(--font-display);font-size:1.15rem;font-weight:800;color:var(--text)}
+.start-choice-desc{display:block;font-size:.86rem;line-height:1.65;margin-top:8px}
+.start-choice-action{display:flex;align-items:center;gap:6px;color:var(--primary);font-size:.78rem;font-weight:800;margin-top:20px}
+@media(max-width:650px){.start-choice-grid{grid-template-columns:1fr}}
