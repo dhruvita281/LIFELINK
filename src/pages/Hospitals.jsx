@@ -1,4 +1,5 @@
-import { useState } from 'react'
+
+import { useState, useMemo } from 'react'
 import {
   Building2,
   MapPin,
@@ -15,6 +16,19 @@ import Notification from '../components/Notification.jsx'
 import NearbyEmergencySearch from '../components/NearbyEmergencySearch.jsx'
 import '../styles/Hospitals.css'
 
+// Static services list: created only once
+const services = [
+  'ICU',
+  'Trauma Care',
+  'Cardiology',
+  'Oncology',
+  'Neurology',
+  'Pediatrics',
+  'Orthopedics',
+  'Maternity',
+  'Nephrology'
+]
+
 function Hospitals() {
   const [location, setLocation] = useState('')
   const [service, setService] = useState('')
@@ -22,35 +36,24 @@ function Hospitals() {
   const [selectedHospital, setSelectedHospital] = useState(null)
   const [message, setMessage] = useState('')
 
-  const services = [
-    'ICU',
-    'Trauma Care',
-    'Cardiology',
-    'Oncology',
-    'Neurology',
-    'Pediatrics',
-    'Orthopedics',
-    'Maternity',
-    'Nephrology'
-  ]
+  // Memoize filtered hospitals
+  const filteredHospitals = useMemo(() => {
+    const searchLocation = location.toLowerCase()
 
-  const filteredHospitals = hospitals.filter((hospital) => {
-    const matchesLocation =
-      !location ||
-      hospital.location
-        .toLowerCase()
-        .includes(location.toLowerCase())
+    return hospitals.filter((hospital) => {
+      const matchesLocation =
+        !location ||
+        hospital.location
+          .toLowerCase()
+          .includes(searchLocation)
 
-    const matchesService =
-      !service ||
-      hospital.services.includes(service)
+      const matchesService =
+        !service ||
+        hospital.services.includes(service)
 
-    return matchesLocation && matchesService
-  })
-
-  const emergencyHospitals = hospitals.filter((hospital) =>
-    hospital.services.includes('Trauma Care')
-  )
+      return matchesLocation && matchesService
+    })
+  }, [location, service])
 
   function handleSearch(e) {
     e.preventDefault()
@@ -63,13 +66,10 @@ function Hospitals() {
 
   return (
     <main className="hospitals-page">
-
       <div className="container">
 
         {/* PAGE HEADER */}
-
         <section className="hospitals-header">
-
           <span className="section-kicker">
             HOSPITAL SUPPORT
           </span>
@@ -80,14 +80,10 @@ function Hospitals() {
             Find hospitals near you and explore the
             services they provide.
           </p>
-
         </section>
 
-
         {/* EMERGENCY NOTICE */}
-
         <div className="hospital-emergency-notice">
-
           <ShieldCheck size={20} />
 
           <div>
@@ -98,45 +94,32 @@ function Hospitals() {
               your local emergency service immediately.
             </p>
           </div>
-
         </div>
 
-
         {/* SEARCH */}
-
         <section className="hospital-search-card">
-
           <div className="hospital-section-heading">
-
             <div>
-
               <h2>Find a hospital</h2>
 
               <p>
                 Search hospitals by location and available
                 service.
               </p>
-
             </div>
-
           </div>
-
 
           <form
             className="hospital-search-form"
             onSubmit={handleSearch}
           >
-
             {/* LOCATION */}
-
             <div className="hospital-field">
-
               <label htmlFor="hospitalLocation">
                 Location
               </label>
 
               <div className="hospital-input-wrap">
-
                 <MapPin size={17} />
 
                 <input
@@ -148,16 +131,11 @@ function Hospitals() {
                     setLocation(e.target.value)
                   }
                 />
-
               </div>
-
             </div>
 
-
             {/* SERVICE */}
-
             <div className="hospital-field">
-
               <label htmlFor="hospitalService">
                 Service
               </label>
@@ -169,49 +147,34 @@ function Hospitals() {
                   setService(e.target.value)
                 }
               >
-
                 <option value="">
                   Any service
                 </option>
 
                 {services.map((item) => (
-                  <option
-                    key={item}
-                    value={item}
-                  >
+                  <option key={item} value={item}>
                     {item}
                   </option>
                 ))}
-
               </select>
-
             </div>
 
-
             {/* SEARCH BUTTON */}
-
             <button
               type="submit"
               className="btn btn-primary hospital-search-button"
             >
               Search Hospitals
             </button>
-
           </form>
-
         </section>
-
 
         <NearbyEmergencySearch kind="hospital" />
 
         {/* HOSPITAL RESULTS */}
-
         <section className="hospital-results">
-
           <div className="hospital-results-heading">
-
             <div>
-
               <span className="section-kicker">
                 AVAILABLE HOSPITALS
               </span>
@@ -221,7 +184,6 @@ function Hospitals() {
                   ? `${filteredHospitals.length} hospitals found`
                   : 'Hospitals near you'}
               </h2>
-
             </div>
 
             {service && (
@@ -229,25 +191,17 @@ function Hospitals() {
                 {service}
               </span>
             )}
-
           </div>
 
-
           {filteredHospitals.length > 0 ? (
-
             <div className="hospital-grid">
-
               {filteredHospitals.map((hospital) => (
-
                 <article
                   className="hospital-card"
                   key={hospital.id}
                 >
-
                   {/* CARD TOP */}
-
                   <div className="hospital-card-top">
-
                     <div className="hospital-icon">
                       <Building2 size={22} />
                     </div>
@@ -256,19 +210,13 @@ function Hospitals() {
                       <span></span>
                       Available
                     </span>
-
                   </div>
 
-
                   {/* NAME */}
-
                   <h3>{hospital.name}</h3>
 
-
                   {/* RATING */}
-
                   <div className="hospital-rating">
-
                     <Star
                       size={15}
                       fill="currentColor"
@@ -276,74 +224,54 @@ function Hospitals() {
 
                     <strong>4.5</strong>
 
-                    <span>
-                      Community rating
-                    </span>
-
+                    <span>Community rating</span>
                   </div>
 
-
                   {/* LOCATION */}
-
                   <div className="hospital-info">
-
                     <span>
                       <MapPin size={15} />
-
                       {hospital.location}
                     </span>
 
                     <span>
                       <Clock size={15} />
-
                       {hospital.distance}
                     </span>
 
                     <span>
                       <BedDouble size={15} />
-
                       {hospital.bedsAvailable > 0
                         ? `${hospital.bedsAvailable} beds available`
                         : 'No beds currently listed'}
                     </span>
-
                   </div>
 
-
                   {/* SERVICES */}
-
                   <div className="hospital-services">
-
                     {hospital.services.map((item) => (
                       <span key={item}>
                         {item}
                       </span>
                     ))}
-
                   </div>
 
-
                   {/* BUTTONS */}
-
                   <div className="hospital-card-actions">
                     <button
                       className="hospital-details-button"
-                      onClick={() => setSelectedHospital(hospital)}
+                      onClick={() =>
+                        setSelectedHospital(hospital)
+                      }
                     >
                       View Details
                     </button>
                   </div>
-
                 </article>
-
               ))}
-
             </div>
-
           ) : (
-
             <div className="hospital-empty">
-
               <Building2 size={32} />
 
               <h3>No hospitals found</h3>
@@ -351,40 +279,27 @@ function Hospitals() {
               <p>
                 Try another location or service.
               </p>
-
             </div>
-
           )}
-
         </section>
-
-
-        
       </div>
 
-
       {/* HOSPITAL DETAILS MODAL */}
-
       {selectedHospital && (
-
         <div
           className="hospital-modal-overlay"
           onClick={() =>
             setSelectedHospital(null)
           }
         >
-
           <div
             className="hospital-modal"
             onClick={(e) =>
               e.stopPropagation()
             }
           >
-
             <div className="hospital-modal-header">
-
               <div>
-
                 <span className="section-kicker">
                   HOSPITAL DETAILS
                 </span>
@@ -392,7 +307,6 @@ function Hospitals() {
                 <h2>
                   {selectedHospital.name}
                 </h2>
-
               </div>
 
               <button
@@ -404,12 +318,9 @@ function Hospitals() {
               >
                 <X size={20} />
               </button>
-
             </div>
 
-
             <div className="hospital-modal-rating">
-
               <Star
                 size={17}
                 fill="currentColor"
@@ -417,48 +328,35 @@ function Hospitals() {
 
               <strong>4.5</strong>
 
-              <span>
-                Community rating
-              </span>
-
+              <span>Community rating</span>
             </div>
 
-
             <div className="hospital-modal-info">
-
               <div>
-
                 <MapPin size={17} />
 
                 <span>
                   {selectedHospital.location}
                 </span>
-
               </div>
 
               <div>
-
                 <Phone size={17} />
 
                 <span>
                   {selectedHospital.contact}
                 </span>
-
               </div>
 
               <div>
-
                 <Clock size={17} />
 
                 <span>
-                  {selectedHospital.distance}
-                  {' '}away
+                  {selectedHospital.distance} away
                 </span>
-
               </div>
 
               <div>
-
                 <BedDouble size={17} />
 
                 <span>
@@ -466,32 +364,20 @@ function Hospitals() {
                     ? `${selectedHospital.bedsAvailable} beds currently listed`
                     : 'No beds currently listed'}
                 </span>
-
               </div>
-
             </div>
-
 
             <div className="hospital-modal-services">
-
-              <h3>
-                Available Services
-              </h3>
+              <h3>Available Services</h3>
 
               <div>
-
-                {selectedHospital.services.map(
-                  (item) => (
-                    <span key={item}>
-                      ✓ {item}
-                    </span>
-                  )
-                )}
-
+                {selectedHospital.services.map((item) => (
+                  <span key={item}>
+                    ✓ {item}
+                  </span>
+                ))}
               </div>
-
             </div>
-
 
             <button
               className="btn btn-primary hospital-contact-button"
@@ -502,13 +388,9 @@ function Hospitals() {
               <Phone size={17} />
               Contact Hospital
             </button>
-
           </div>
-
         </div>
-
       )}
-
 
       <Notification
         message={message}
@@ -516,7 +398,6 @@ function Hospitals() {
           setMessage('')
         }
       />
-
     </main>
   )
 }
