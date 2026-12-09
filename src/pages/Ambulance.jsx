@@ -184,7 +184,7 @@ function Ambulance() {
 
                     <span className="ambulance-status">
                       <span></span>
-                      Available
+                      {ambulance.availability}
                     </span>
 
                   </div>
