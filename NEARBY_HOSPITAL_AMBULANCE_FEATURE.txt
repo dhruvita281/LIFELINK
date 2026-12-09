@@ -1,0 +1,25 @@
+LIFELINK: LIVE NEARBY HOSPITAL & AMBULANCE SEARCH
+
+WHAT WAS ADDED
+- A live Google Places search on both Find Hospitals and Find an Ambulance pages.
+- Uses browser geolocation only after the user presses “Use my current location” and grants permission.
+- Hospital search uses Google Places nearby search; ambulance search uses a text search for ambulance services near the coordinates.
+- Shows returned names, addresses, ratings when provided, phone numbers when provided, and Google Maps links.
+- Optional Gemini-generated guidance helps users interpret the returned search results. Gemini is not used as a hospital directory and does not confirm ambulance availability.
+- A Google Maps fallback link is available even if API keys are missing.
+- Emergency disclaimers clarify that results are not live dispatch/availability information. In India, 112 is the emergency number.
+
+SETUP
+1. Extract the ZIP and open its folder in VS Code.
+2. In Google Cloud Console, create/select a project, enable billing as required, and enable Maps JavaScript API and Places API (New).
+3. Create a Google Maps Platform API key. Restrict it to your development website referrer (for Vite this is commonly http://localhost:5173/*) and restrict its API access to the APIs needed above.
+4. Copy .env.example to a new file named .env in the project root. Set VITE_GOOGLE_MAPS_API_KEY to your key.
+5. Optional: create a Gemini API key and set VITE_GEMINI_API_KEY in .env to enable the short AI guidance panel. Without this key, Places search still works.
+6. Restart the dev server after changing .env: npm install, then npm run dev.
+7. Test from localhost or HTTPS; browser geolocation generally does not work on insecure remote origins.
+
+IMPORTANT SECURITY NOTES
+- Vite variables prefixed with VITE_ are included in browser code. Do not put an unrestricted or secret production key in them.
+- Restrict the Maps key by HTTP referrer and API in Google Cloud Console. For production, proxy Gemini requests through a backend and store the Gemini key as a server-side environment variable.
+- Google Places results may be incomplete/outdated. A listed ambulance provider does not mean a vehicle is currently available or dispatched. Call to confirm. This website does not dispatch emergency services.
+- Google Maps Platform use may require billing and is subject to Google's quotas and terms.

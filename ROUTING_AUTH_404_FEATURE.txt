@@ -1,0 +1,11 @@
+LifeLink routing, authentication guard, and 404 behavior
+
+- Opening /dashboard without a valid lifelink_user session redirects to /login.
+- Opening /dashboard with a valid session opens the dashboard.
+- Unknown URLs (for example /abcxyz) show the 404 — Page not found page.
+- Unknown URLs remain 404 even if they look like protected URLs; they do not match a protected route.
+- Logging out removes lifelink_user, emits lifelink-auth-change, and redirects to /login.
+- Reopening /dashboard after logout redirects to /login.
+
+Note: This prototype uses browser localStorage for authentication. A production app
+should validate sessions with a secure backend.
